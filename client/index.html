@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VFX Studio Production Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>VFX Studio Production Tracker</h1>
+    <p>Offline-ready project and shot tracking dashboard.</p>
+  </header>
+
+  <main class="grid">
+    <section class="panel">
+      <h2>Create Project</h2>
+      <form id="project-form">
+        <input name="name" placeholder="Project name" required />
+        <select name="status" required>
+          <option value="">Status</option>
+          <option>Bid</option>
+          <option>In Production</option>
+          <option>Finaling</option>
+          <option>Delivered</option>
+        </select>
+        <input type="date" name="due_date" />
+        <button type="submit">Add Project</button>
+      </form>
+
+      <h3>Projects</h3>
+      <ul id="project-list"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>Create Shot Task</h2>
+      <form id="shot-form">
+        <select name="project_id" id="shot-project" required>
+          <option value="">Select project</option>
+        </select>
+        <input name="shot_code" placeholder="Shot code (e.g. SQ010_SH020)" required />
+        <select name="department" required>
+          <option value="">Department</option>
+          <option>Matchmove</option>
+          <option>Animation</option>
+          <option>FX</option>
+          <option>Lighting</option>
+          <option>Comp</option>
+        </select>
+        <select name="status" required>
+          <option value="">Status</option>
+          <option>Waiting</option>
+          <option>In Progress</option>
+          <option>Review</option>
+          <option>Approved</option>
+        </select>
+        <input name="artist" placeholder="Artist" />
+        <textarea name="notes" placeholder="Notes"></textarea>
+        <button type="submit">Add Shot</button>
+      </form>
+
+      <h3>Shots</h3>
+      <table>
+        <thead>
+          <tr><th>Shot</th><th>Dept</th><th>Status</th><th>Artist</th><th>Project</th></tr>
+        </thead>
+        <tbody id="shot-table"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
